@@ -20,11 +20,16 @@ data "external" "me" {
 
 locals {
   student = data.external.me.result.student
+  project_name = "votingapp"
 }
 
 provider "aws" {
   region = var.region
   default_tags {
-    tags = { Project = "votingapp", student = local.student } # verify-teardown.sh finds YOUR resources by these two tags
+    tags = { Project = local.project_name, student = local.student } # verify-teardown.sh finds YOUR resources by these two tags
   }
+}
+
+data "aws_availability_zones" "available" {
+  state = "available"
 }
