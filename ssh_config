@@ -1,0 +1,17 @@
+Host votingapp-*
+    User ubuntu
+    IdentityFile ~/ironhack-projects/ironhack-project-1/votingapp.pem
+    IdentitiesOnly yes
+    UserKnownHostsFile ~/ironhack-projects/ironhack-project-1/.known_hosts
+    StrictHostKeyChecking accept-new
+ 
+Host votingapp-web
+    HostName 100.24.123.56
+ 
+Host votingapp-worker
+    HostName 10.15.20.228
+    ProxyJump votingapp-web
+ 
+Host votingapp-data
+    HostName 10.15.20.155
+    ProxyJump votingapp-web
