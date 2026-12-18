@@ -1,0 +1,19 @@
+[Unit]
+Description=Voting App - Worker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=worker
+Group=worker
+WorkingDirectory=/opt/voting-app/worker
+EnvironmentFile=/etc/voting-app/worker.env
+
+ExecStart=/usr/bin/dotnet /opt/voting-app/worker/Worker.dll
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
